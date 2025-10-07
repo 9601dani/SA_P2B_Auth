@@ -1,10 +1,10 @@
-package com.codenbugs.auth;
+package com.cinema.auth_identity;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class AuthApplicationTests {
+class AuthIdentityApplicationTests {
 
 	@Test
 	void contextLoads() {
