@@ -1,0 +1,55 @@
+package com.cinema.auth_identity.user.infrastructure.outputadapter.persistence.entity;
+
+import com.cinema.auth_identity.role.infrastructure.output.persistence.entity.RoleDBEntity;
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.Instant;
+import java.util.UUID;
+
+import static lombok.AccessLevel.PRIVATE;
+
+@Entity(name = "user")
+@Table(name = "user", schema = "identity")
+@Data
+@Builder(toBuilder = true)
+@EqualsAndHashCode(of = "id")
+@NoArgsConstructor
+@RequiredArgsConstructor
+@AllArgsConstructor(access = PRIVATE)
+public class UserDBEntity {
+
+    @Id
+    @GeneratedValue
+    @Column(columnDefinition = "UUID DEFAULT uuid_generate_v4()")
+    private UUID id;
+
+    @NonNull
+    @Column(nullable = false)
+    private String email;
+
+    @NonNull
+    @Column(nullable = false)
+    private String password;
+
+    @NonNull
+    @Column(nullable = false)
+    private String fullName;
+
+    @Builder.Default
+    private boolean status = true;
+
+    @NonNull
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "role_id")
+    private RoleDBEntity role;
+
+    @CreationTimestamp
+    private Instant createdAt;
+
+    @UpdateTimestamp
+    private Instant updatedAt;
+
+}
