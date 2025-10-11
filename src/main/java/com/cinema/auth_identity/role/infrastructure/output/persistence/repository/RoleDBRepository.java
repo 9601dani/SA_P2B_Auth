@@ -4,6 +4,7 @@ import com.cinema.auth_identity.role.infrastructure.output.persistence.entity.Ro
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 
@@ -11,5 +12,7 @@ import java.util.Optional;
 public interface RoleDBRepository extends JpaRepository<RoleDBEntity, Long> {
 
      Optional<RoleDBEntity> findByName(String name);
+
+    List<RoleDBEntity> findAllByNameNot(String name);
 
 }

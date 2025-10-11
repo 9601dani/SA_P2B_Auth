@@ -28,6 +28,7 @@ public class EmailOutputAdapter implements ConfirmationRegisterUseNotificationPo
     @Override
     public void notifyConfirmRegister(UserEntityDomain user) {
         String code = generateConfirmCode.generateConfirmCode(user.getEmail());
+        // logica en en otro servicio
         Map<String, Object> templateVariables = Map.of("code", code.toCharArray(), "user", user);
         String confirmationHtml = renderTemplate.renderTemplate("sign-up-confirmation", templateVariables);
         try {
