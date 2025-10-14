@@ -62,3 +62,16 @@ security:
     expiration-time: 24
     time-unit: HOURS
 
+#Configuración para rabir
+rabbitmq:
+  host: ${RABBIT_HOST:localhost}
+  port: ${RABBIT_PORT:5672}
+  username: ${RABBIT_USER:guest}
+  password: ${RABBIT_PASS:guest}
+
+  # Detalles del Exchange y las Routing Keys
+  # Eventos usados por usuario
+  exchange: user.exchange
+  routing:
+    registered: user.registered
+
