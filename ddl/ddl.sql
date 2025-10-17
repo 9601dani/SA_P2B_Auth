@@ -3,7 +3,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 CREATE SCHEMA identity;
 
-CREATE TABLE identity.roleDomainEntity (
+CREATE TABLE identity.role (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(50) UNIQUE NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -15,7 +15,7 @@ CREATE TABLE identity.user (
     password TEXT NOT NULL,
     email VARCHAR(100) NOT NULL,
     full_name VARCHAR(150) NOT NULL,
-    role_id BIGINT NOT NULL references identity.roleDomainEntity(id),
+    role_id BIGINT NOT NULL references identity.role(id),
     status BOOLEAN DEFAULT true,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP
