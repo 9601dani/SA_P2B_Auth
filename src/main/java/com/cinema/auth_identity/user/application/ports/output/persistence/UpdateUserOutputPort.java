@@ -1,7 +1,8 @@
 package com.cinema.auth_identity.user.application.ports.output.persistence;
 
 import com.cinema.auth_identity.user.domain.model.UserEntityDomain;
+import com.cinema.auth_identity.user.domain.model.UserUpdateDomain;
 
 public interface UpdateUserOutputPort {
-    UserEntityDomain update(UserEntityDomain user);
+    UserUpdateDomain update(UserUpdateDomain user);
 }

@@ -4,6 +4,7 @@ import com.cinema.auth_identity.user.application.ports.input.*;
 import com.cinema.auth_identity.user.application.usecase.createuser.CreateUserDto;
 import com.cinema.auth_identity.user.domain.model.UserEntityDomain;
 
+import com.cinema.auth_identity.user.domain.model.UserUpdateDomain;
 import com.cinema.auth_identity.user.infrastructure.inputadapter.dto.userVRequestDto;
 import com.cinema.auth_identity.user.infrastructure.inputadapter.dto.userVResponseDto;
 import com.cinema.auth_identity.user.infrastructure.inputadapter.mapper.UserMapperRest;
@@ -54,11 +55,12 @@ public class userControllerAdapter {
 
     @PutMapping("/{id}")
     public userVResponseDto update(@PathVariable UUID id, @RequestBody userVRequestDto req) {
-        UserEntityDomain d = UserMapperRest.toDomain(req);
+        UserUpdateDomain d = UserMapperRest.toDomain(req); // nuevo método que devuelve UserUpdateDomain
         d.setId(id);
-        UserEntityDomain updated = updateUserInputPort.update(d);
+        UserUpdateDomain updated = updateUserInputPort.update(d);
         return UserMapperRest.toResponse(updated);
     }
+
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable UUID id) {
