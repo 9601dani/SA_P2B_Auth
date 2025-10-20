@@ -22,8 +22,8 @@ public class CompositeNotificationAdapter implements ConfirmationRegisterUseNoti
         // Enviamos el correo de notificacion
         emailOutputAdapter.notifyConfirmRegister(user);
 
-        // Enviamos el evento de rabbit RabbitMQ
-        eventPublisher.notifyConfirmRegister(user);
+        // Quitamos el evento xD lo estaba enviado al correo
+       // eventPublisher.notifyConfirmRegister(user);
     }
 
 }
