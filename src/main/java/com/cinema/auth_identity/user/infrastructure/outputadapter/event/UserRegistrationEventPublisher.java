@@ -2,7 +2,6 @@ package com.cinema.auth_identity.user.infrastructure.outputadapter.event;
 
 import com.cinema.auth_identity.common.application.exception.NotificationSendException;
 import com.cinema.auth_identity.user.application.ports.output.event.UserRegisteredEventPort;
-import com.cinema.auth_identity.user.application.ports.output.notification.ConfirmationRegisterUseNotificationPort;
 import com.cinema.auth_identity.user.domain.model.UserEntityDomain;
 
 import org.springframework.amqp.core.AmqpTemplate;

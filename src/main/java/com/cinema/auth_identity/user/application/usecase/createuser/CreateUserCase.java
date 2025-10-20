@@ -6,7 +6,6 @@ import com.cinema.auth_identity.role.application.ports.output.FindingRoleByName;
 import com.cinema.auth_identity.role.domain.RoleDomainEntity;
 import com.cinema.auth_identity.user.application.ports.input.CreatingUserInputPort;
 import com.cinema.auth_identity.user.application.ports.output.event.UserRegisteredEventPort;
-import com.cinema.auth_identity.user.application.ports.output.notification.ConfirmationRegisterUseNotificationPort;
 import com.cinema.auth_identity.user.application.ports.output.persistence.FindingUserByEmailOutputPort;
 import com.cinema.auth_identity.user.application.ports.output.persistence.StoringUserOutputPort;
 import com.cinema.auth_identity.user.application.ports.output.security.encript.PasswordEncoderPort;
@@ -23,7 +22,6 @@ public class CreateUserCase implements CreatingUserInputPort {
     private final StoringUserOutputPort storingUserOutputPort;
     private final FindingRoleByName findingRoleByName;
     private final PasswordEncoderPort passwordEncoderPort;
-    private final ConfirmationRegisterUseNotificationPort confirmationRegisterUseNotificationPort;
     private final UserRegisteredEventPort userRegisteredEventPort;
 
 
