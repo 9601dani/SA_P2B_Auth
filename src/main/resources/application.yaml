@@ -71,7 +71,8 @@ rabbitmq:
 
   # Detalles del Exchange y las Routing Keys
   # Eventos usados por usuario
-  exchange: user.exchange
+  exchange:
+    user: user.exchange
   routing:
     registered: user.registered
 

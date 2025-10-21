@@ -6,6 +6,7 @@ import com.cinema.auth_identity.role.application.ports.output.FindingRoleByName;
 import com.cinema.auth_identity.role.domain.RoleDomainEntity;
 import com.cinema.auth_identity.user.application.ports.input.CreatingUserInputPort;
 import com.cinema.auth_identity.user.application.ports.output.event.UserRegisteredEventPort;
+import com.cinema.auth_identity.user.application.ports.output.notification.GenerateCodeConfirm;
 import com.cinema.auth_identity.user.application.ports.output.persistence.FindingUserByEmailOutputPort;
 import com.cinema.auth_identity.user.application.ports.output.persistence.StoringUserOutputPort;
 import com.cinema.auth_identity.user.application.ports.output.security.encript.PasswordEncoderPort;
@@ -23,6 +24,7 @@ public class CreateUserCase implements CreatingUserInputPort {
     private final FindingRoleByName findingRoleByName;
     private final PasswordEncoderPort passwordEncoderPort;
     private final UserRegisteredEventPort userRegisteredEventPort;
+    private final GenerateCodeConfirm generateConfirmCode;
 
 
 
@@ -47,8 +49,8 @@ public class CreateUserCase implements CreatingUserInputPort {
         UserEntityDomain newUser = storingUserOutputPort.save(userDomain);
 
         // Envio de Evento
-//        confirmationRegisterUseNotificationPort.notifyConfirmRegister(newUser);
-        userRegisteredEventPort.publishUserRegistered(newUser);
+        String code = generateConfirmCode.generateConfirmCode(newUser.getEmail());
+        userRegisteredEventPort.publishUserRegistered(newUser, code);
         return newUser;
 
     }

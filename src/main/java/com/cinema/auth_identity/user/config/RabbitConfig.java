@@ -11,27 +11,30 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitConfig {
 
-    @Value("${rabbitmq.exchange:user.exchange}")
-    private String exchangeName;
+    @Value("${rabbitmq.exchange.user:user.exchange}")
+    private String userExchange;
 
     @Value("${rabbitmq.routing.registered:user.registered}")
-    private String routingRegistered;
+    private String userRegisteredRoutingKey;
+
+    @Value("${rabbitmq.queues.user_register_confirm:user.registered.queue}")
+    private String userRegisterQueue;
 
     @Bean
-    public TopicExchange exchange() {
-        return new TopicExchange(exchangeName, true, false);
+    public TopicExchange userExchange() {
+        return new TopicExchange(userExchange, true, false);
     }
 
     @Bean
-    public Queue registeredQueue() {
-        return new Queue("user.registered.queue", true);
+    public Queue userRegisterQueue() {
+        return new Queue(userRegisterQueue, true);
     }
 
     @Bean
-    public Binding bindingRegistered(Queue registeredQueue, TopicExchange exchange) {
-        return BindingBuilder.bind(registeredQueue)
-                .to(exchange)
-                .with(routingRegistered);
+    public Binding userBinding(Queue userRegisterQueue, TopicExchange userExchange) {
+        return BindingBuilder.bind(userRegisterQueue)
+                .to(userExchange)
+                .with(userRegisteredRoutingKey);
     }
 
     @Bean

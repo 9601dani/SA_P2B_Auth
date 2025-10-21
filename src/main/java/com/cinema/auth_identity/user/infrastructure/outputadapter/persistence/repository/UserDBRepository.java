@@ -4,6 +4,7 @@ import com.cinema.auth_identity.user.infrastructure.outputadapter.persistence.en
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -14,4 +15,5 @@ public interface UserDBRepository extends JpaRepository<UserDBEntity, UUID> {
     Optional<?> findUnknownById(long id, Class<?> type);
 
     Optional<UserDBEntity> findByEmailAndRole_name(String email, String roleName);
+    List<UserDBEntity> findAllByRole_name(String roleName);
 }

@@ -6,7 +6,7 @@ import com.cinema.auth_identity.user.infrastructure.inputadapter.dto.UserRespons
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserPersistenceMapper {
+public class UserInputAdapterMapper {
 
     public UserResponseDto toResponseDto(UserEntityDomain userEntityDomain){
         if (userEntityDomain == null) {

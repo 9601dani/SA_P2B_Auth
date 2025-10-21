@@ -26,10 +26,10 @@ public class UserRegistrationEventPublisher implements UserRegisteredEventPort {
     }
 
     @Override
-    public void publishUserRegistered(UserEntityDomain user) {
+    public void publishUserRegistered(UserEntityDomain user, String code) {
         try {
             Map<String, Object> payload = new HashMap<>();
-            payload.put("codigo", user.getId().toString());
+            payload.put("code", code.toCharArray());
             payload.put("email", user.getEmail());
             payload.put("username", user.getFullName());
 

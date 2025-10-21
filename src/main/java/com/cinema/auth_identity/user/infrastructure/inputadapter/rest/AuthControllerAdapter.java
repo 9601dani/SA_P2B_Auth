@@ -10,7 +10,7 @@ import com.cinema.auth_identity.user.application.usecase.confirmcode.ConfirmCode
 import com.cinema.auth_identity.user.application.usecase.createuser.CreateUserDto;
 import com.cinema.auth_identity.user.domain.model.UserEntityDomain;
 import com.cinema.auth_identity.user.infrastructure.inputadapter.dto.*;
-import com.cinema.auth_identity.user.infrastructure.inputadapter.mapper.UserPersistenceMapper;
+import com.cinema.auth_identity.user.infrastructure.inputadapter.mapper.UserInputAdapterMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,7 +27,7 @@ public class AuthControllerAdapter {
     private final ConfirmationCodeInputPort confirmationCodeInputPort;
     private final AuthenticatingUserInputPort authenticatingUserInputPort;
     private final CreatingUserInputPort creatingUserInputPort;
-    private final UserPersistenceMapper userMapper;
+    private final UserInputAdapterMapper userMapper;
 
     @PostMapping("/sign-up")
     @Transactional

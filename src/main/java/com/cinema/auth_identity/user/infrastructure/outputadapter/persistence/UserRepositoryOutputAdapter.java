@@ -24,7 +24,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UserRepositoryOutputAdapter implements
         FindingUserByEmailOutputPort, StoringUserOutputPort, DeleteUserOutputPort,
-        FindingUserByIdOutputPort, UpdateUserOutputPort, FindingAllUserOutputPort {
+        FindingUserByIdOutputPort, UpdateUserOutputPort, FindingAllUserOutputPort, ListAllUserCustomersOutputPort {
 
     private final PasswordEncoder passwordEncoder;
     private final UserDBRepository userDBRepository;
@@ -108,4 +108,11 @@ public class UserRepositoryOutputAdapter implements
     }
 
 
+    @Override
+    public List<UserEntityDomain> listAllCustomers() {
+        return userDBRepository.findAllByRole_name("CLIENTE")
+                .stream()
+                .map(userMapper::toDomain)
+                .toList();
+    }
 }
