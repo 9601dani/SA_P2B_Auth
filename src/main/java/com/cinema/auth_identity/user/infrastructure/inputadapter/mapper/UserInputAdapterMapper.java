@@ -18,6 +18,7 @@ public class UserInputAdapterMapper {
                 .roleName(userEntityDomain.getRoleDomainEntity().getName())
                 .email(userEntityDomain.getEmail())
                 .active(userEntityDomain.isStatus())
+                .fullName(userEntityDomain.getFullName())
                 .build();
     }
 }
