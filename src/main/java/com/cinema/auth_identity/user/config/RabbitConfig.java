@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitConfig {
 
+    // === USER  ===
     @Value("${rabbitmq.exchange.user:user.exchange}")
     private String userExchange;
 
@@ -20,6 +21,17 @@ public class RabbitConfig {
     @Value("${rabbitmq.queues.user_register_confirm:user.registered.queue}")
     private String userRegisterQueue;
 
+    // === WALLET ===
+    @Value("${rabbitmq.exchange.wallet:wallet.exchange}")
+    private String walletExchange;
+
+    @Value("${rabbitmq.routing.wallet_created:wallet.created}")
+    private String walletRoutingKey;
+
+    @Value("${rabbitmq.queues.wallet_created_notify: wallet.created.queue}")
+    private String walletRegisterQueue;
+
+    // === USER CONFIGURATION ===
     @Bean
     public TopicExchange userExchange() {
         return new TopicExchange(userExchange, true, false);
@@ -35,6 +47,24 @@ public class RabbitConfig {
         return BindingBuilder.bind(userRegisterQueue)
                 .to(userExchange)
                 .with(userRegisteredRoutingKey);
+    }
+
+    // === WALLET CONFIGURATION ===
+    @Bean
+    public TopicExchange walletExchange() {
+        return new TopicExchange(walletExchange, true, false);
+    }
+
+    @Bean
+    public Queue walletQueue() {
+        return new Queue(walletRegisterQueue, true);
+    }
+
+    @Bean
+    public Binding walletBinding(Queue walletQueue, TopicExchange walletExchange) {
+        return BindingBuilder.bind(walletQueue)
+                .to(walletExchange)
+                .with(walletRoutingKey);
     }
 
     @Bean

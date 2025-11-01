@@ -73,6 +73,10 @@ rabbitmq:
   # Eventos usados por usuario
   exchange:
     user: user.exchange
+    wallet: wallet.exchange
+
   routing:
     registered: user.registered
+    wallet_created: wallet.created
+
 
