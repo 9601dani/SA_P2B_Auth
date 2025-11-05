@@ -46,7 +46,7 @@ public class AuthConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("v1/auth/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",
-                                "/v1/roles", "/error", "/v1/users/**", "/api/auth-identity/**")
+                                "v1/roles/**", "/error", "/v1/users/**", "/api/auth-identity/**")
                         .permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
